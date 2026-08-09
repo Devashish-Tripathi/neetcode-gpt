@@ -17,7 +17,7 @@ class Solution:
             return 1/(1+np.exp(-x))
 
         y_hat = sigmoid(np.dot(x, w)+b)
-        deriv = y_hat * (1-y_hat)
+        deriv = np.dot(y_hat, (1-y_hat))
         param = y_hat-y_true
         dL_db = np.dot(param, deriv)
         dL_dw = np.dot(dL_db, x)
